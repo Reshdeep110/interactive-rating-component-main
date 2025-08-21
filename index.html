@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Rating</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #141519;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    .card {
+      background: #1f2630;
+      border-radius: 20px;
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .star-icon {
+      background: #262f38;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .star-icon img {
+      width: 18px;
+      height: 18px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #969fad;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    .rating {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .rating button {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      background: #262f38;
+      color: #969fad;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .rating button:hover {
+      background: #fc7614;
+      color: #fff;
+    }
+
+    .rating button.active {
+      background: #7c8798;
+      color: #fff;
+    }
+
+    .submit-btn {
+      background: #fc7614;
+      border: none;
+      border-radius: 20px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #fff;
+      color: #fc7614;
+    }
+
+    /* Thank You State */
+    .thank-you {
+      display: none;
+      text-align: center;
+    }
+
+    .thank-you img {
+      width: 100px;
+      margin-bottom: 20px;
+    }
+
+    .selected {
+      background: #262f38;
+      color: #fc7614;
+      padding: 6px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .thank-you h2 {
+      margin-bottom: 10px;
+    }
+
+    .thank-you p {
+      font-size: 14px;
+      color: #969fad;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="rating-state">
+    <div class="star-icon">
+      ⭐
+    </div>
+    <h2>How did we do?</h2>
+    <p>Please let us know how we did with your support request. All feedback is appreciated to help us improve our offering!</p>
+    <div class="rating">
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>4</button>
+      <button>5</button>
+    </div>
+    <button class="submit-btn" id="submit">SUBMIT</button>
+  </div>
+
+  <div class="card thank-you" id="thank-you-state">
+    <img src="https://cdn-icons-png.flaticon.com/512/4436/4436481.png" alt="Thank You Illustration">
+    <div class="selected" id="selected-rating">You selected 4 out of 5</div>
+    <h2>Thank you!</h2>
+    <p>We appreciate you taking the time to give a rating. If you ever need more support, don’t hesitate to get in touch!</p>
+  </div>
+
+  <script>
+    const ratingButtons = document.querySelectorAll(".rating button");
+    const submitBtn = document.getElementById("submit");
+    const ratingState = document.getElementById("rating-state");
+    const thankYouState = document.getElementById("thank-you-state");
+    const selectedRating = document.getElementById("selected-rating");
+
+    let rating = 0;
+
+    ratingButtons.forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        rating = index + 1;
+        ratingButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      if (rating > 0) {
+        selectedRating.textContent = `You selected ${rating} out of 5`;
+        ratingState.style.display = "none";
+        thankYouState.style.display = "block";
+      } else {
+        alert("Please select a rating before submitting!");
+      }
+    });
+  </script>
+</body>
+</html>
